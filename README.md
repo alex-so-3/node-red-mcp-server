@@ -18,7 +18,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for [No
 ## Installation
 
 ```bash
-git clone <your-repo-url> node-red-mcp-server
+git clone https://github.com/alex-so-3/node-red-mcp-server.git
 cd node-red-mcp-server
 npm install
 ```
