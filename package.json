@@ -1,0 +1,37 @@
+{
+  "name": "node-red-mcp-server",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for Node-RED — inspect, edit, deploy and debug flows over the Admin REST API.",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "node-red-mcp-server": "index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "node-red",
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "llm",
+    "automation",
+    "home-assistant"
+  ],
+  "author": "Alex",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "ws": "^8.21.0",
+    "zod": "^3.25.34"
+  }
+}
