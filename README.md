@@ -82,6 +82,7 @@ Add to your client's MCP server config (e.g. `claude_desktop_config.json`):
 | --- | --- |
 | `create_flow` | Create a new flow tab with nodes. |
 | `update_flow` | Replace all nodes in an existing flow tab. |
+| `add_nodes` | Append new nodes to a flow without resending the existing ones (safe additive alternative to `update_flow`). |
 | `update_node` | Patch a single node (fetch → merge changes → redeploy). |
 | `delete_node` | Delete a single node from a flow. |
 | `delete_flow` | Delete a flow tab. |

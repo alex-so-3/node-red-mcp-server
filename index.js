@@ -226,6 +226,32 @@ server.tool(
 );
 
 server.tool(
+  "add_nodes",
+  "Append NEW nodes to an existing flow tab WITHOUT resending the existing ones (fetches the flow, appends, redeploys). The safe additive alternative to update_flow — use it when you want to add nodes to a flow whose other nodes (e.g. large function bodies) you don't want to risk re-transcribing. Each node's 'z' is set to the flow id automatically if omitted. Rejects node IDs that already exist in the flow.",
+  {
+    flow_id: z.string().describe("Flow tab ID to append nodes to"),
+    nodes: z.array(z.record(z.any())).describe("Array of NEW node objects to append (each needs a unique 'id' and 'type'; 'z' is filled in automatically if missing). Wire them to existing nodes by putting those nodes' IDs in 'wires'."),
+  },
+  async ({ flow_id, nodes }) => {
+    const flow = await nr("GET", `/flow/${flow_id}`);
+    if (!flow || !Array.isArray(flow.nodes)) throw new Error(`Flow ${flow_id} not found`);
+    const existing = new Set(flow.nodes.map(n => n.id));
+    const added = [];
+    for (const node of nodes) {
+      if (!node || typeof node !== "object") throw new Error("Each node must be an object");
+      if (!node.id) throw new Error("Each node must have an 'id'");
+      if (!node.type) throw new Error(`Node ${node.id} must have a 'type'`);
+      if (existing.has(node.id)) throw new Error(`Node id ${node.id} already exists in flow ${flow_id}`);
+      flow.nodes.push({ ...node, z: node.z || flow_id });
+      existing.add(node.id);
+      added.push(node.id);
+    }
+    await nr("PUT", `/flow/${flow_id}`, flow);
+    return text(`Added ${added.length} node(s) to flow ${flow_id}: ${added.join(", ")}`);
+  }
+);
+
+server.tool(
   "update_node",
   "Update a single node within a flow. Fetches the flow, patches the node, and redeploys.",
   {
